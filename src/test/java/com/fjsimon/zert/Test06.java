@@ -27,8 +27,9 @@ public class Test06 {
     @Test
     public void q04() {
         LocalDate now = LocalDate.now();
-        assertThat(process(now).getMonthValue(), is((now.getMonthValue() + 1) % 13));
-        assertThat(process(now).getDayOfMonth(), is(now.getDayOfMonth()));
+        LocalDate expected = now.plusMonths(1);
+        assertThat(process(now).getMonthValue(), is(expected.getMonthValue()));
+        assertThat(process(now).getDayOfMonth(), is(expected.getDayOfMonth()));
     }
 
     public void loopTest(int x) {
